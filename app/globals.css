@@ -1,0 +1,859 @@
+/**
+ * Global CSS Styles
+ * 
+ * This file contains the global styles for the ConfirmSure application.
+ * It includes Tailwind directives, custom CSS properties, and base styles.
+ * 
+ * Organization:
+ * 1. Tailwind Directives - Required for Tailwind to function
+ * 2. CSS Custom Properties - Design tokens for dynamic theming
+ * 3. Base Styles - Global element styling
+ * 4. Custom Components - Reusable styled components
+ * 5. Utility Classes - Project-specific utilities
+ * 6. Animations - Keyframe animations for dynamic UI
+ * 
+ * Performance Note: This file is loaded on every page, so keep it minimal.
+ * Component-specific styles should be in CSS modules or inline styles.
+ */
+
+/* ============================================================================
+   1. TAILWIND DIRECTIVES
+   ============================================================================
+   These directives inject Tailwind's styles into your CSS.
+   Order matters: base → components → utilities
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   2. CSS CUSTOM PROPERTIES (DESIGN TOKENS)
+   ============================================================================
+   Dynamic values that can be changed at runtime (e.g., for theming).
+   Using CSS variables allows for smooth theme transitions.
+*/
+
+@layer base {
+  :root {
+    /* Color System - Light Theme
+       Using HSL for easy color manipulation */
+    
+    /* Primary Colors - Trust & Security */
+    --color-primary: 217 91% 60%;      /* hsl(217, 91%, 60%) - Primary blue */
+    --color-primary-foreground: 0 0% 100%; /* White text on primary */
+    
+    /* Secondary Colors - Success & Verification */
+    --color-success: 142 71% 45%;      /* hsl(142, 71%, 45%) - Success green */
+    --color-success-foreground: 0 0% 100%; /* White text on success */
+    
+    /* Danger Colors - Warnings & Alerts */
+    --color-danger: 0 84% 60%;         /* hsl(0, 84%, 60%) - Danger red */
+    --color-danger-foreground: 0 0% 100%; /* White text on danger */
+    
+    /* Neutral Colors - UI Elements */
+    --color-background: 0 0% 100%;     /* White background */
+    --color-foreground: 222 84% 5%;    /* Near-black text */
+    --color-muted: 210 40% 96%;        /* Muted backgrounds */
+    --color-muted-foreground: 215 16% 47%; /* Muted text */
+    --color-border: 214 32% 91%;       /* Border color */
+    
+    /* Component-specific Colors */
+    --color-card: 0 0% 100%;           /* Card backgrounds */
+    --color-card-foreground: 222 84% 5%; /* Card text */
+    
+    /* Spacing Scale - 8px grid system */
+    --spacing-unit: 0.5rem;            /* Base unit (8px) */
+    
+    /* Typography Scale */
+    --font-size-xs: 0.75rem;           /* 12px */
+    --font-size-sm: 0.875rem;          /* 14px */
+    --font-size-base: 1rem;            /* 16px */
+    --font-size-lg: 1.125rem;          /* 18px */
+    --font-size-xl: 1.25rem;           /* 20px */
+    --font-size-2xl: 1.5rem;           /* 24px */
+    --font-size-3xl: 1.875rem;         /* 30px */
+    --font-size-4xl: 2.25rem;          /* 36px */
+    
+    /* Border Radius Scale */
+    --radius-sm: 0.125rem;             /* 2px */
+    --radius-md: 0.375rem;             /* 6px */
+    --radius-lg: 0.5rem;               /* 8px */
+    --radius-xl: 0.75rem;              /* 12px */
+    --radius-full: 9999px;             /* Full circle */
+    
+    /* Shadow Scale - Elevation system */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+    
+    /* Animation Durations */
+    --animation-fast: 150ms;
+    --animation-base: 250ms;
+    --animation-slow: 350ms;
+    --animation-slower: 500ms;
+    
+    /* Z-Index Scale */
+    --z-dropdown: 10;
+    --z-sticky: 20;
+    --z-overlay: 30;
+    --z-modal: 40;
+    --z-popover: 50;
+    --z-tooltip: 60;
+    --z-toast: 70;
+    --z-maximum: 9999;
+  }
+
+  /* Dark Theme Variables
+     Activated when 'dark' class is on <html> element */
+  .dark {
+    /* Dark theme colors - Inverted for night viewing */
+    --color-primary: 217 91% 60%;
+    --color-primary-foreground: 0 0% 100%;
+    
+    --color-success: 142 71% 45%;
+    --color-success-foreground: 0 0% 100%;
+    
+    --color-danger: 0 84% 60%;
+    --color-danger-foreground: 0 0% 100%;
+    
+    /* Dark backgrounds and text */
+    --color-background: 222 84% 5%;    /* Near-black background */
+    --color-foreground: 0 0% 95%;      /* Near-white text */
+    --color-muted: 217 33% 17%;        /* Dark muted backgrounds */
+    --color-muted-foreground: 215 20% 65%; /* Dark muted text */
+    --color-border: 217 33% 17%;       /* Dark borders */
+    
+    --color-card: 222 84% 8%;          /* Dark card backgrounds */
+    --color-card-foreground: 0 0% 95%; /* Dark card text */
+    
+    /* Adjust shadows for dark theme */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.2);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.5);
+  }
+}
+
+/* ============================================================================
+   3. BASE STYLES
+   ============================================================================
+   Global element styles that apply to all instances.
+   These create consistent behavior across the application.
+*/
+
+@layer base {
+  /* Universal Box Sizing
+     Includes padding and border in element's total width/height */
+  * {
+    @apply border-border;
+  }
+
+  /* HTML & Body Setup */
+  html {
+    /* Smooth scrolling for anchor links */
+    scroll-behavior: smooth;
+    
+    /* Prevent horizontal scroll on mobile */
+    overflow-x: hidden;
+    
+    /* Better text rendering on macOS/iOS */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    
+    /* Prevent text size adjustment on orientation change */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    
+    /* System font stack for optimal performance */
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 
+                 'Helvetica Neue', Arial, sans-serif;
+    
+    /* Base line height for readability */
+    line-height: 1.6;
+    
+    /* Prevent layout shift from scrollbar */
+    overflow-y: scroll;
+  }
+
+  /* Typography Base Styles */
+  h1, h2, h3, h4, h5, h6 {
+    /* Tighter line height for headers */
+    line-height: 1.2;
+    
+    /* Better font rendering for headers */
+    font-feature-settings: 'kern' 1, 'liga' 1;
+    
+    /* Prevent orphan words in headers */
+    text-wrap: balance;
+  }
+
+  /* Heading Scale - Semantic HTML with consistent styling */
+  h1 {
+    @apply text-4xl font-bold tracking-tight lg:text-5xl;
+  }
+
+  h2 {
+    @apply text-3xl font-semibold tracking-tight lg:text-4xl;
+  }
+
+  h3 {
+    @apply text-2xl font-semibold tracking-tight lg:text-3xl;
+  }
+
+  h4 {
+    @apply text-xl font-semibold tracking-tight lg:text-2xl;
+  }
+
+  h5 {
+    @apply text-lg font-semibold tracking-tight lg:text-xl;
+  }
+
+  h6 {
+    @apply text-base font-semibold tracking-tight lg:text-lg;
+  }
+
+  /* Paragraph Styles */
+  p {
+    /* Prevent orphan words */
+    text-wrap: pretty;
+    
+    /* Optimal reading line length */
+    max-width: 65ch;
+  }
+
+  /* Link Styles - Accessible and clear */
+  a {
+    @apply text-primary-600 underline-offset-2 transition-colors;
+    
+    /* Underline on hover for clarity */
+    &:hover {
+      @apply text-primary-700 underline;
+    }
+    
+    /* Focus styles for keyboard navigation */
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-primary-600;
+    }
+  }
+
+  /* List Styles */
+  ul, ol {
+    @apply ml-6 space-y-1;
+  }
+
+  ul {
+    @apply list-disc;
+  }
+
+  ol {
+    @apply list-decimal;
+  }
+
+  /* Code Styles */
+  code {
+    @apply bg-muted px-1 py-0.5 rounded text-sm font-mono;
+  }
+
+  pre {
+    @apply bg-muted p-4 rounded-lg overflow-x-auto;
+    
+    code {
+      @apply bg-transparent p-0;
+    }
+  }
+
+  /* Form Elements Base Styles */
+  input, textarea, select {
+    /* Remove default browser styling */
+    @apply appearance-none;
+    
+    /* Consistent sizing */
+    @apply w-full;
+    
+    /* Focus styles */
+    &:focus {
+      @apply outline-none ring-2 ring-primary-500 ring-offset-2;
+    }
+    
+    /* Disabled styles */
+    &:disabled {
+      @apply opacity-50 cursor-not-allowed;
+    }
+  }
+
+  /* Button Base Styles */
+  button {
+    /* Remove default button styling */
+    @apply appearance-none;
+    
+    /* Consistent cursor */
+    @apply cursor-pointer;
+    
+    /* Prevent text selection */
+    @apply select-none;
+    
+    /* Focus styles */
+    &:focus-visible {
+      @apply outline-none ring-2 ring-primary-500 ring-offset-2;
+    }
+    
+    /* Disabled styles */
+    &:disabled {
+      @apply opacity-50 cursor-not-allowed;
+    }
+  }
+
+  /* Table Styles */
+  table {
+    @apply w-full border-collapse;
+  }
+
+  th {
+    @apply bg-muted font-semibold text-left p-2 border-b;
+  }
+
+  td {
+    @apply p-2 border-b;
+  }
+
+  /* Image Styles */
+  img {
+    /* Prevent images from breaking layout */
+    @apply max-w-full h-auto;
+    
+    /* Better image rendering */
+    image-rendering: crisp-edges;
+  }
+
+  /* Selection Styles - Brand colors */
+  ::selection {
+    @apply bg-primary-500 text-white;
+  }
+
+  ::-moz-selection {
+    @apply bg-primary-500 text-white;
+  }
+}
+
+/* ============================================================================
+   4. CUSTOM COMPONENTS
+   ============================================================================
+   Reusable component styles using Tailwind's @apply directive.
+   These create consistent patterns across the application.
+*/
+
+@layer components {
+  /* Button Variants */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 
+           text-sm font-medium transition-all duration-200 
+           focus-visible:outline-none focus-visible:ring-2 
+           focus-visible:ring-offset-2 disabled:opacity-50 
+           disabled:pointer-events-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-700 
+           focus-visible:ring-primary-500 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply btn bg-white text-primary-600 border-2 border-primary-600 
+           hover:bg-primary-50 focus-visible:ring-primary-500 
+           active:scale-[0.98];
+  }
+
+  .btn-success {
+    @apply btn bg-success-600 text-white hover:bg-success-700 
+           focus-visible:ring-success-500 active:scale-[0.98];
+  }
+
+  .btn-danger {
+    @apply btn bg-danger-600 text-white hover:bg-danger-700 
+           focus-visible:ring-danger-500 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-foreground hover:bg-muted 
+           focus-visible:ring-primary-500 active:scale-[0.98];
+  }
+
+  /* Card Component */
+  .card {
+    @apply bg-card text-card-foreground rounded-xl shadow-md 
+           border border-border/50 overflow-hidden;
+  }
+
+  .card-header {
+    @apply p-6 pb-0;
+  }
+
+  .card-content {
+    @apply p-6;
+  }
+
+  .card-footer {
+    @apply p-6 pt-0;
+  }
+
+  /* Badge Component */
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 
+           text-xs font-semibold transition-colors;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary-100 text-primary-800 
+           dark:bg-primary-900 dark:text-primary-200;
+  }
+
+  .badge-success {
+    @apply badge bg-success-100 text-success-800 
+           dark:bg-success-900 dark:text-success-200;
+  }
+
+  .badge-danger {
+    @apply badge bg-danger-100 text-danger-800 
+           dark:bg-danger-900 dark:text-danger-200;
+  }
+
+  /* Input Component */
+  .input {
+    @apply flex h-10 w-full rounded-lg border border-border bg-background 
+           px-3 py-2 text-sm file:border-0 file:bg-transparent 
+           file:text-sm file:font-medium placeholder:text-muted-foreground 
+           focus:outline-none focus:ring-2 focus:ring-primary-500 
+           focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .input-error {
+    @apply input border-danger-500 focus:ring-danger-500;
+  }
+
+  /* Container Component */
+  .container {
+    @apply mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
+  }
+
+  /* Section Component */
+  .section {
+    @apply py-12 lg:py-16 xl:py-20;
+  }
+
+  /* Grid System */
+  .grid-responsive {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6;
+  }
+
+  /* Skeleton Loader */
+  .skeleton {
+    @apply animate-pulse bg-muted rounded;
+  }
+
+  /* Divider */
+  .divider {
+    @apply border-t border-border my-6;
+  }
+
+  /* Alert Component */
+  .alert {
+    @apply p-4 rounded-lg border;
+  }
+
+  .alert-info {
+    @apply alert bg-blue-50 border-blue-200 text-blue-800 
+           dark:bg-blue-900/20 dark:border-blue-800 dark:text-blue-200;
+  }
+
+  .alert-success {
+    @apply alert bg-success-50 border-success-200 text-success-800 
+           dark:bg-success-900/20 dark:border-success-800 dark:text-success-200;
+  }
+
+  .alert-warning {
+    @apply alert bg-yellow-50 border-yellow-200 text-yellow-800 
+           dark:bg-yellow-900/20 dark:border-yellow-800 dark:text-yellow-200;
+  }
+
+  .alert-danger {
+    @apply alert bg-danger-50 border-danger-200 text-danger-800 
+           dark:bg-danger-900/20 dark:border-danger-800 dark:text-danger-200;
+  }
+}
+
+/* ============================================================================
+   5. UTILITY CLASSES
+   ============================================================================
+   Project-specific utilities that extend Tailwind's defaults.
+*/
+
+@layer utilities {
+  /* Text Utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Gradient Text Effect */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-600 to-success-600 
+           bg-clip-text text-transparent;
+  }
+
+  /* Glass Morphism Effect */
+  .glass {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    @apply bg-white/10 border border-white/20;
+  }
+
+  /* Hide Scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  /* Custom Scrollbar */
+  .scrollbar-custom {
+    &::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    
+    &::-webkit-scrollbar-track {
+      @apply bg-muted rounded-full;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      @apply bg-primary-500 rounded-full;
+      
+      &:hover {
+        @apply bg-primary-600;
+      }
+    }
+  }
+
+  /* Aspect Ratios */
+  .aspect-product {
+    aspect-ratio: 4 / 3;
+  }
+
+  .aspect-hero {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Loading Spinner */
+  .spinner {
+    @apply inline-block w-5 h-5 border-2 border-current 
+           border-t-transparent rounded-full animate-spin;
+  }
+
+  /* Truncate Lines */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Focus Trap */
+  .focus-trap {
+    @apply focus:outline-none focus-visible:ring-2 
+           focus-visible:ring-primary-500 focus-visible:ring-offset-2;
+  }
+
+  /* Safe Area Insets (for mobile devices with notches) */
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-left {
+    padding-left: env(safe-area-inset-left);
+  }
+
+  .safe-right {
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* ============================================================================
+   6. ANIMATIONS
+   ============================================================================
+   Custom keyframe animations for dynamic UI elements.
+*/
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-down {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Animation Classes */
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out;
+}
+
+.animate-fade-out {
+  animation: fade-out 0.5s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.3s ease-out;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.3s ease-out;
+}
+
+.animate-slide-in-up {
+  animation: slide-in-up 0.3s ease-out;
+}
+
+.animate-slide-in-down {
+  animation: slide-in-down 0.3s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s ease-out;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ============================================================================
+   7. PRINT STYLES
+   ============================================================================
+   Optimized styles for printing product verification pages.
+*/
+
+@media print {
+  /* Hide non-essential elements */
+  .no-print,
+  nav,
+  footer,
+  aside,
+  .btn,
+  .alert {
+    display: none !important;
+  }
+
+  /* Reset colors for print */
+  body {
+    color: black;
+    background: white;
+  }
+
+  /* Ensure links are visible */
+  a {
+    color: black;
+    text-decoration: underline;
+  }
+
+  /* Page breaks */
+  .page-break-before {
+    page-break-before: always;
+  }
+
+  .page-break-after {
+    page-break-after: always;
+  }
+
+  .avoid-break {
+    page-break-inside: avoid;
+  }
+
+  /* QR codes should be high contrast */
+  .qr-code {
+    filter: contrast(200%);
+  }
+}
+
+/* ============================================================================
+   8. ACCESSIBILITY ENHANCEMENTS
+   ============================================================================
+   Additional styles to improve accessibility beyond Tailwind defaults.
+*/
+
+/* Skip to main content link (hidden until focused) */
+.skip-link {
+  @apply absolute -top-10 left-4 z-[100] bg-primary-600 text-white 
+         px-4 py-2 rounded-lg focus:top-4 transition-all;
+}
+
+/* Screen reader only content */
+.sr-only-focusable {
+  @apply sr-only focus:not-sr-only focus:absolute focus:top-4 
+         focus:left-4 focus:z-50 focus:bg-white focus:px-4 
+         focus:py-2 focus:rounded-lg focus:shadow-lg;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --color-primary: 217 100% 50%;
+    --color-success: 142 100% 35%;
+    --color-danger: 0 100% 50%;
+  }
+
+  .btn {
+    @apply border-2;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus visible polyfill for older browsers */
+.js-focus-visible :focus:not(.focus-visible) {
+  outline: none;
+}
+
+/* ============================================================================
+   END OF GLOBAL STYLES
+   ============================================================================ */
